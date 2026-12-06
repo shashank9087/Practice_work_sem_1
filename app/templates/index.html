@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FastAPI + HTML</title>
+</head>
+<body>
+    <h1>Welcome, {{ username }}!</h1>
+    <button onclick="loadData()">Get Data from FastAPI</button>
+    <p id="output">Click the button to connect to FastAPI...</p>
+
+    <script>
+        async function loadData() {
+            const response = await fetch("/api/message");
+            const data = await response.json();
+            document.getElementById("output").innerText = data.text;
+        }
+    </script>
+</body>
+</html>
